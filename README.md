@@ -1,4 +1,4 @@
-# premier-league-player-analyzer
+# epl-forward-analyzer
 What stats are important?:
 - G+A-PK_90 (non-penalty contributions per 90)
 - npxG+xAG_90 (expected non-penalty contributions per 90)
