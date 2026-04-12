@@ -23,19 +23,21 @@ eligible_forwards["PK_missed"] = eligible_forwards["PKatt"] - eligible_forwards[
 eligible_forwards["PK_missed_90"] = eligible_forwards["PK_missed"] / eligible_forwards["90s"]
 
 #intermediate calculations for final metrics
-eligible_forwards['scoring_threat'] = eligible_forwards['npxG+xAG_90'] + 0.4*(eligible_forwards['G+A-PK_90'] - eligible_forwards['npxG+xAG_90'])
-eligible_forwards['progression'] = (0.115) * eligible_forwards['PrgR_90'] + (0.1) * eligible_forwards['PrgC_90'] + (0.065) * eligible_forwards['PrgP_90']
+eligible_forwards['scoring_threat'] = 0.02 * (eligible_forwards["G-PK"]) + 0.01 * (eligible_forwards["Ast"]) + 0.03 * (eligible_forwards["Gls_90"]) + 0.02 * (eligible_forwards["Ast_90"]) + 0.8 * eligible_forwards['npxG+xAG_90'] + 0.5 * (eligible_forwards['G+A-PK_90'] - eligible_forwards['npxG+xAG_90'])
+eligible_forwards['progression'] = (0.1) * eligible_forwards['PrgR_90'] + (0.12) * eligible_forwards['PrgC_90'] + (0.15) * eligible_forwards['PrgP_90']
 eligible_forwards["penalties"] = 0.4 * eligible_forwards["PK_90"] - 0.5 * eligible_forwards["PK_missed_90"]
 eligible_forwards['discipline'] = 0.8 * eligible_forwards['CrdR_90']
 
 #final metric calculation, scaled to be similar to FIFA ratings for interpretability
-eligible_forwards['rating'] =  90 * (eligible_forwards['scoring_threat'] + (0.07)*eligible_forwards['progression'] + eligible_forwards['penalties'] - eligible_forwards['discipline'])
+eligible_forwards['rating'] =  70 * (eligible_forwards['scoring_threat'] + (0.07) * eligible_forwards['progression'] + eligible_forwards['penalties'] - eligible_forwards['discipline'])
 
 #sort by rating and print top 10 forwards
+#sorted_forwards = eligible_forwards.sort_values(by='G+A', ascending=False)
 #sorted_forwards = eligible_forwards.sort_values(by='PrgR_90', ascending=False)
 #sorted_forwards = eligible_forwards.sort_values(by='PrgC_90', ascending=False)
 #sorted_forwards = eligible_forwards.sort_values(by='PrgP_90', ascending=False)
 #sorted_forwards = eligible_forwards.sort_values(by='progression', ascending=False)
+#sorted_forwards = eligible_forwards.sort_values(by='scoring_threat', ascending=False)
 sorted_forwards = eligible_forwards.sort_values(by='rating', ascending=False)
 print(sorted_forwards[[
     "Player",
@@ -45,7 +47,7 @@ print(sorted_forwards[[
     "penalties",
     "discipline",
     "rating"
-]].head(10))
+]].head(60))
 
 #export to csv
 sorted_forwards.to_csv("data/forward_rankings_v1.csv", index=False)

@@ -2,7 +2,7 @@ import streamlit as st
 import pandas as pd
 import plotly.express as px
 
-st.title("24-25 Premiere League Forward Analyzer")
+st.title("23-24 Premiere League Forward Analyzer")
 
 try:
     forwards = pd.read_csv("data/forward_rankings_v1.csv")
