@@ -2,7 +2,7 @@ import streamlit as st
 import pandas as pd
 import plotly.express as px
 
-st.title("Premier League Forward Visualizer")
+st.title("24-25 Premiere League Forward Analyzer")
 
 try:
     forwards = pd.read_csv("data/forward_rankings_v1.csv")
@@ -32,4 +32,9 @@ fig = px.scatter(
 )
 
 st.plotly_chart(fig, use_container_width=True)
-st.write(forwards.head())
+num_players = st.slider("Number of players to show", 5, 132, 15)
+
+top_players = forwards.sort_values(by="rating",ascending=False).head(num_players)
+
+st.subheader("Overall Forward Rankings")
+st.dataframe(top_players[["Player", "Pos", "90s", "scoring_threat", "progression", "penalties", "discipline", "rating"]])
