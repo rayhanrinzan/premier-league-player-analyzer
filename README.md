@@ -14,6 +14,7 @@ What stats are important?:
     Weighted negatively, even more than pens to penalize forwards who waste opportunities from the spot
 - Red Cards per 90
     Weighted negatively
+
 How do we analyze this? 
 - Only forwards who have played at least 5 games worth of minutes (90s >= 5)
 - (npxG+xAG_90) + 0.8*(G+A-PK_90 - npxG+xAG_90)
