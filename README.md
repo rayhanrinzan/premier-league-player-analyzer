@@ -12,7 +12,7 @@ An interactive web app built with Streamlit to analyze and compare soccer player
 ## Tech Stack
 Python, Pandas, Matplotlib, Streamlit
 
-##What stats are important?:
+## What stats are important?:
 - G+A-PK_90 (non-penalty contributions per 90)
 - npxG+xAG_90 (expected non-penalty contributions per 90)
 - PrgR (progressive receptions, should be weighted highest of progression stats)
@@ -28,7 +28,7 @@ Python, Pandas, Matplotlib, Streamlit
 - Red Cards per 90
     Weighted negatively
 
-##How do we analyze this? 
+## How do we analyze these stats? 
 - Only forwards who have played at least 5 games worth of minutes (90s >= 5)
 - (npxG+xAG_90) + 0.8*(G+A-PK_90 - npxG+xAG_90)
     Highly rewards only forwards who are clinical in front of goal and over perform their xG
