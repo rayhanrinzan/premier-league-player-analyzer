@@ -1,5 +1,18 @@
 # epl-forward-analyzer
-What stats are important?:
+An interactive web app built with Streamlit to analyze and compare soccer player performance.
+
+## Features
+- Compare players across customizable metrics
+- Interactive visualizations
+- Data analysis using pandas
+
+## Live App
+[(https://epl-forward-analyzer.streamlit.app/)]
+
+## Tech Stack
+Python, Pandas, Matplotlib, Streamlit
+
+##What stats are important?:
 - G+A-PK_90 (non-penalty contributions per 90)
 - npxG+xAG_90 (expected non-penalty contributions per 90)
 - PrgR (progressive receptions, should be weighted highest of progression stats)
@@ -15,7 +28,7 @@ What stats are important?:
 - Red Cards per 90
     Weighted negatively
 
-How do we analyze this? 
+##How do we analyze this? 
 - Only forwards who have played at least 5 games worth of minutes (90s >= 5)
 - (npxG+xAG_90) + 0.8*(G+A-PK_90 - npxG+xAG_90)
     Highly rewards only forwards who are clinical in front of goal and over perform their xG
